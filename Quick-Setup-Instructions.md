@@ -17,7 +17,7 @@ Requirements:
 export ACTIVATOR_HOME=/path/to/unzipped/activator
 export PATH=$ACTIVATOR_HOME/bin:$PATH
 ```
-2. Dr. Elephant stores the analyzed results in a MySQL database. Please install and setup mysql if you do not have it yet.
+2. Dr. Elephant stores the analyzed results in a MySQL database. Please install and setup mysql if you do not have it yet. (Recommend version 5.5+)
 3. (Optional, but recommended) In order to use the new Dr. Elephant UI, you need to install npm and dependencies
 ```
 sudo yum install npm
