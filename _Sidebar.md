@@ -21,7 +21,7 @@
 ### [FAQ][faq]
 
 
-[quick-setup]: https://github.com/linkedin/dr-elephant/wiki/Quick-Setup-Instructions
+[quick-setup]: https://github.com/linkedin/dr-elephant/wiki/Quick-Setup-Instructions-(Must-Read)
 
 [dev-guide]: https://github.com/linkedin/dr-elephant/wiki/Developer-Guide
 
