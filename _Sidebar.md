@@ -1,6 +1,6 @@
 [[https://github.com/linkedin/dr-elephant/blob/master/images/wiki/dr-elephant-logo-150x150.png|alt="Dr. Elephant Logo"|height=170px|width=170px]]
 
-### [Quick Setup][quick-setup]
+### [Quick Setup (Must Read)][quick-setup]
 
 ### [Developer Guide][dev-guide]
 
