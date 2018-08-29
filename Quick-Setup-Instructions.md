@@ -11,9 +11,31 @@ $> cd dr-elephant*
 ```
 
 **Step 3:**
-You need to have play or activator command installed. Download the activator zip from https://downloads.typesafe.com/typesafe-activator/1.3.12/typesafe-activator-1.3.12.zip, unzip it and add the activator command to your $PATH. For older versions of Play, you need to add the play command instead of activator.
+Requirements:
+1. You must have play or activator command installed. Download the activator zip from https://downloads.typesafe.com/typesafe-activator/1.3.12/typesafe-activator-1.3.12.zip, unzip it and add the activator command to your $PATH. For older versions of Play, you need to add the play command instead of activator.
+```
+export ACTIVATOR_HOME=/path/to/unzipped/activator
+export PATH=$ACTIVATOR_HOME/bin:$PATH
+```
+2. Dr. Elephant stores the analyzed results in a MySQL database. Please install and setup mysql if you do not have it yet.
+3. (Optional, but recommended) In order to use the new Dr. Elephant UI, you need to install npm and dependencies
+```
+sudo yum install npm
+sudo npm install -g bower
+cd web; bower install; cd ..
+```
 
-**Step 4:**
+**Step 4:** (Optional, Beta Phase) Please follow the below steps if you wish to try out the auto-tuning feature. (More details: https://github.com/linkedin/dr-elephant/wiki/Auto-Tuning)
+   * Enable it by setting the value of property ```autotuning.enabled``` to ```true``` in `app-conf/AutoTuningConf.xml`
+   * Install python with version 2.6+
+   * If you want to use a python installation other than the one set in environment:
+      * Either set `PYTHON_PATH` to the path of desired python executable: 
+      ```$> export PYTHON_PATH=/path/to/python/executable```
+      * Or, uncomment and set the value of optional property `python.path` to the path of desired python executable in `app-conf/AutoTuningConf.xml`
+   * Install `inspyred` package by executing: `sudo pip install inspyred`
+   * If pip is missing, it can be installed from https://pip.pypa.io/en/stable/installing/
+
+**Step 5:**
 Compile Dr. Elephant code and generate the zip. Compile.sh script optionally takes a configuration file which includes the version of Hadoop and Spark to compile with. For instructions check the Developer Guide.
 ```
 $> ./compile.sh
@@ -24,18 +46,8 @@ $> ls dist
 dr-elephant*.zip
 ```
 
-**Step 5:**
+**Step 6:**
 Copy the distribution file to the machine where you want to deploy Dr. Elephant.
-
-**Step 6:** (Optional, Beta Phase) Please follow the below steps if you wish to try out the auto-tuning feature. (More details: https://github.com/linkedin/dr-elephant/wiki/Auto-Tuning)
-   * Enable it by setting the value of property ```autotuning.enabled``` to ```true``` in `app-conf/AutoTuningConf.xml`
-   * Install python with version 2.6+
-   * If you want to use a python installation other than the one set in environment:
-      * Either set `PYTHON_PATH` to the path of desired python executable: 
-      ```$> export PYTHON_PATH=/path/to/python/executable```
-      * Or, uncomment and set the value of optional property `python.path` to the path of desired python executable in `app-conf/AutoTuningConf.xml`
-   * Install `inspyred` package by executing: `sudo pip install inspyred`
-   * If pip is missing, it can be installed from https://pip.pypa.io/en/stable/installing/
 
 **Step 7:**
 On the machine where you want to deploy Dr. Elephant, make sure the below env variables are set.
@@ -51,7 +63,7 @@ $> export PATH=$HADOOP_HOME/bin:$PATH
 ```
 
 **Step 8:**
-You also need a backend to save the data. Create a mysql database and configure it in the elephant.conf file.
+You also need a backend to save the data. Configure the mysql database in the elephant.conf file.
 ```
 # Database configuration
 db_url=localhost
