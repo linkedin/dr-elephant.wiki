@@ -15,7 +15,7 @@ If you wish to run it on a machine without hadoop, and want to remotely connect 
 1. After unzipping the distribution, make the following changes to the dr-elephant executable inside bin,
 1. Remove 'hadoop classpath' from app_classpath and replace it with a path to all the configurations and jars you copied in step 1.
 
-## 2. Specified key was too long; max key length is 767 bytes [ERROR:1071, SQLSTATE:42000]
+## 2. I am getting the following error: "Specified key was too long; max key length is 767 bytes [ERROR:1071, SQLSTATE:42000]". What should I do?
 
 I would strongly suggest to make the below change in your 1.sql file of the generated distribution.
 
@@ -35,7 +35,7 @@ The reason why we haven't updated it in the code is because the h2 in-memory db 
 
 Alternatively, you can add innodb_large_prefix = 1 to my.cnf and restart the mysql server if you wish to retain the index on the entire length.
 
-## 3. [ERROR] - from play in main
+## 3. I am getting "[ERROR] - from play in main". What should I do?
 
 You probably have some issue with your mysql setup. To debug further, make the below change in your start.sh script (line 151)
 Replace
@@ -48,7 +48,7 @@ nohup ./bin/dr-elephant ${OPTS} > $project_root/dr.log 2>&1 &
 ```
 Now take a look at the dr.log file generated.
 
-# 4. Database 'default' is in an inconsistent state!
+# 4. I am getting the following error, "Database 'default' is in an inconsistent state!" What should I do?
 
 You have some issue with your play evolutions. As a solution, try,
 
@@ -57,3 +57,16 @@ You have some issue with your play evolutions. As a solution, try,
 1. Delete the database including all its tables.
 1. Recreate the database.
 1. Enable evolutions if disabled and start Dr. Elephant. To enable evolutions make sure jvm_args is uncommented in the elephant.conf file.
+
+# 5. How can I configure Dr. Elephant to compile using the libraries from an internal custom repository?
+If you want to configure a custom repository then set the property sbt.repository.config in the resolver file location as shown in the below example.
+```shell
+$> cat compile.conf
+```
+Outputs:
+```
+hadoop_version=2.3.0                                       # The Hadoop version to compile with
+spark_version=1.4.0                                        # The Spark version to compile with
+play_opts="-Dsbt.repository.config=./resolver.conf"        # Other play/sbt options
+```
+If any of the above properties are not set then the default values will be used.
