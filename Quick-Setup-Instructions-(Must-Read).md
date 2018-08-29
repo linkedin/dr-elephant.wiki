@@ -38,7 +38,7 @@ cd web; bower install; cd ..
 **Step 5:**
 Compile Dr. Elephant code and generate the zip. Compile.sh script optionally takes a configuration file which includes the version of Hadoop and Spark to compile with. For instructions check the Developer Guide.
 ```
-$> ./compile.sh
+$> ./compile.sh [./compile.conf]
 ```
 After compiling, the distribution is created under dist directory.
 ```
