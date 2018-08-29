@@ -17,6 +17,8 @@
 Follow the quick setup instructions [here](https://github.com/linkedin/dr-elephant/wiki/Quick-Setup-Instructions-(Must-Read)).
 
 ## Prerequisites
+### Play/Activator
+
 ### Hadoop/Spark on Yarn
 In order to deploy Dr. Elephant on your local box for testing, you need to setup Hadoop(version 2.x) or Spark(Yarn mode, version > 1.4.0) with the Resource Manager and Job History Server daemons running (a pseudo distributed mode). Instructions to run a MapReduce job on YARN in a pseudo-distributed mode can be found [here](https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-common/SingleCluster.html).
 
