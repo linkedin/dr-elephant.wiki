@@ -11,7 +11,7 @@ $> cd dr-elephant*
 ```
 
 **Step 3:**
-Requirements:
+Prerequisites:
 1. You must have play or activator command installed. Download the activator zip from https://downloads.typesafe.com/typesafe-activator/1.3.12/typesafe-activator-1.3.12.zip, unzip it and add the activator command to your $PATH. For older versions of Play, you need to add the play command instead of activator.
 ```
 export ACTIVATOR_HOME=/path/to/unzipped/activator
@@ -24,6 +24,7 @@ sudo yum install npm
 sudo npm install -g bower
 cd web; bower install; cd ..
 ```
+4. Lastly, you should have Hadoop and/or spark already setup.
 
 **Step 4:** (Optional, Beta Phase) Please follow the below steps if you wish to try out the auto-tuning feature. (More details: https://github.com/linkedin/dr-elephant/wiki/Auto-Tuning)
    * Enable it by setting the value of property ```autotuning.enabled``` to ```true``` in `app-conf/AutoTuningConf.xml`
