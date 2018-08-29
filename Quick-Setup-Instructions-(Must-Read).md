@@ -1,4 +1,4 @@
-## Quick Setup Instructions
+## Quick Setup Instructions (Must Read)
 
 **Step 1:**
 Create an account on github and fork the Dr. Elephant project.
