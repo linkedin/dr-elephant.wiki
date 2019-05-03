@@ -52,7 +52,11 @@ _Configuring a different SQL Database:_
 Dr. Elephant is currently configured to work with Mysql. The evolution files contain the mysql DDL statements. If you wish to configure a different SQL database you may follow the instructions [here](https://www.playframework.com/documentation/2.6.x/ScalaDatabase).
 
 ## Testing Dr. Elephant
-You can run the tests by calling the compile script which will run all the unit tests for you.
+You can run the tests by calling the compile script which will run all the unit tests for you. You can run one test as follows:
+
+```
+activator "test-only com.linkedin.drelephant.tez.fetchers.TezFetcherTest"
+```
 
 ## Project Structure
     app                             → Contains all the source files
