@@ -43,7 +43,7 @@ Set up and start mysql locally on your box. You can get the latest version of my
 Create a database called 'drelephant'.
 ```shell
 $> mysql -u root -p
-mysql> create database drelephant
+mysql> create database drelephant;
 ```
 You can configure your database url, db name, user and password in elephant.conf file present in the app-conf directory.
 	
