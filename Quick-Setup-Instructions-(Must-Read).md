@@ -73,17 +73,28 @@ db_user=root
 db_password=""
 ```
 
-**Step 9:**
-If your cluster is kerberised, then update the keytab user and the keytab file location in the elephant.conf file.
+**Step 9:(Optional)**
+If you want to have SSL enabled Dr.Elephant then add these confs in elephant.conf
+```
+# SSL related configuration
+https_port=8090(any port you can configure)
+https_keystore_location="/path/to/keystore"
+https_keystore_type=TYPE_OF_KEYSTORE(for instance JKS)
+https_keystore_password="password_for_keystore"
+```
+
 
 **Step 10:**
+If your cluster is kerberised, then update the keytab user and the keytab file location in the elephant.conf file.
+
+**Step 11:**
 If you are running Dr. Elephant for the first time, you need to enable evolutions. To do so append(or uncomment jvm_props) _-Devolutionplugin=enabled_ and _-DapplyEvolutions.default=true_ to jvm_props in elephant.conf file. This will automatically create the mysql tables for you. Remember to disable the evolutions when you restart Dr. Elephant the next time.
 ```shell
 $> vim ./app-conf/elephant.conf
 jvm_props=" -Devolutionplugin=enabled -DapplyEvolutions.default=true"
 ```
 
-**Step 11:**
+**Step 12:**
 To start dr-elephant, run the start script specifying a path to the application's configuration files.
 
 ```
@@ -103,10 +114,10 @@ To verify if Dr. Elephant is analyzing jobs correctly correctly check the dr-ele
 $> less $DR_RELEASE/../logs/elephant/dr_elephant.log
 ```
 
-**Step 12:**
+**Step 13:**
 Once the application starts, you can open the UI at ip:port (localhost:8080)
 
-**Step 13:**
+**Step 14:**
 To stop dr-elephant run
 ```
 $> bin/stop.sh
